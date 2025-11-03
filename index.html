@@ -1,0 +1,1418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI-Powered Robotic Waste Sorter - Presentation</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #4361ee;
+            --secondary: #3a0ca3;
+            --accent: #4cc9f0;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --success: #4bb543;
+            --warning: #ff9f1c;
+            --danger: #e71d36;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: var(--dark);
+            overflow-x: hidden;
+            min-height: 100vh;
+            padding: 1rem;
+        }
+        
+        .slide {
+            display: none;
+            min-height: 90vh;
+            padding: 2rem;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .slide.active {
+            display: block;
+            animation: fadeIn 0.8s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .slide-header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 2rem;
+            border-radius: 15px 15px 0 0;
+            margin: -2rem -2rem 2rem -2rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .slide-header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 100%;
+            height: 100%;
+            background: rgba(255,255,255,0.1);
+            transform: rotate(30deg);
+        }
+        
+        .banner {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 3rem;
+            border-radius: 15px;
+            margin-bottom: 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .banner::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 10px;
+            background: linear-gradient(90deg, var(--accent), transparent);
+        }
+        
+        .code-block {
+            background: #1e1e1e;
+            color: #d4d4d4;
+            padding: 1.5rem;
+            border-radius: 10px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            overflow-x: auto;
+            border-left: 4px solid var(--accent);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .tech-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+        
+        .tech-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border-top: 4px solid var(--primary);
+            height: 100%;
+        }
+        
+        .tech-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+        
+        .workflow-step {
+            background: white;
+            padding: 1.5rem;
+            margin: 1rem 0;
+            border-radius: 10px;
+            border-left: 4px solid var(--success);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            display: flex;
+            align-items: center;
+            transition: transform 0.3s ease;
+        }
+        
+        .workflow-step:hover {
+            transform: translateX(10px);
+        }
+        
+        .step-number {
+            background: var(--primary);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 1rem;
+            font-weight: bold;
+        }
+        
+        .navigation {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            z-index: 1000;
+        }
+        
+        .nav-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease;
+        }
+        
+        .nav-btn:hover {
+            transform: scale(1.1);
+        }
+        
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: rgba(255,255,255,0.3);
+            z-index: 1001;
+        }
+        
+        .progress {
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent), var(--primary));
+            width: 0%;
+            transition: width 0.3s ease;
+            border-radius: 0 5px 5px 0;
+        }
+        
+        .member-card {
+            background: white;
+            padding: 1.5rem;
+            margin: 0.5rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            text-align: center;
+            transition: transform 0.3s ease;
+            border-top: 3px solid var(--primary);
+        }
+        
+        .member-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .member-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            color: white;
+            font-size: 2rem;
+        }
+        
+        .impact-item {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 2rem;
+            margin: 1rem 0;
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .impact-item:hover {
+            transform: translateY(-5px);
+        }
+        
+        .impact-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .architecture-node {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            text-align: center;
+            margin: 1rem;
+            border-top: 3px solid var(--primary);
+            transition: transform 0.3s ease;
+        }
+        
+        .architecture-node:hover {
+            transform: scale(1.05);
+        }
+        
+        .arrow {
+            font-size: 2rem;
+            color: var(--primary);
+            text-align: center;
+            margin: 1rem 0;
+        }
+        
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        .floating {
+            animation: floating 3s ease-in-out infinite;
+        }
+        
+        @keyframes floating {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+        
+        .slide-counter {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: var(--primary);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .demo-highlight {
+            background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 100%);
+            padding: 1rem;
+            border-radius: 10px;
+            margin: 1rem 0;
+            border-left: 4px solid var(--warning);
+        }
+        
+        .system-flow {
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            padding: 2rem;
+            border-radius: 15px;
+            margin: 2rem 0;
+        }
+        
+        .flow-step {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin: 1rem 0;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border-left: 4px solid var(--primary);
+        }
+        
+        .video-container {
+            position: relative;
+            width: 100%;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .video-placeholder {
+            background: #f8f9fa;
+            border: 2px dashed #dee2e6;
+            border-radius: 10px;
+            padding: 3rem;
+            text-align: center;
+            color: #6c757d;
+        }
+    </style>
+</head>
+<body>
+    <div class="progress-bar">
+        <div class="progress" id="progress"></div>
+    </div>
+
+    <!-- Slide 1: Title Slide -->
+    <div class="slide active" id="slide1">
+        <div class="slide-counter">1</div>
+        <div class="container-fluid h-100 d-flex flex-column justify-content-center align-items-center text-center">
+            <div class="banner w-100 pulse">
+                <i class="fas fa-robot fa-5x mb-4 floating"></i>
+                <h1 class="display-3 fw-bold">AI-Powered Robotic Waste Sorter</h1>
+                <p class="lead fs-4">Intelligent Automation for Sustainable Waste Management</p>
+            </div>
+            
+            <div class="row w-100 mt-5">
+                <div class="col-md-10 mx-auto">
+                    <h3 class="mb-4"><i class="fas fa-users me-2"></i>Team Innovators</h3>
+                    <div class="row">
+                        <div class="col-md-2 col-6 mb-4">
+                            <div class="member-card">
+                                <div class="member-avatar">
+                                    <i class="fas fa-user-tie"></i>
+                                </div>
+                                <h5>Moropa Kau</h5>
+                                <p class="text-muted">Project Manager / QA Engineer </p>
+                            </div>
+                        </div>
+                        <div class="col-md-2 col-6 mb-4">
+                            <div class="member-card">
+                                <div class="member-avatar">
+                                    <i class="fas fa-brain"></i>
+                                </div>
+                                <h5>Keorapetse Kwenaite</h5>
+                                <p class="text-muted">AI/ML Engineer</p>
+                            </div>
+                        </div>
+                        <div class="col-md-2 col-6 mb-4">
+                            <div class="member-card">
+                                <div class="member-avatar">
+                                    <i class="fas fa-user-graduate"></i>
+                                </div>
+                                <h5>Keagan Potgieter</h5>
+                                <p class="text-muted">Systems Analyst / Frontend Dev</p>
+                            </div>
+                        </div>
+                        <div class="col-md-2 col-6 mb-4">
+                            <div class="member-card">
+                                <div class="member-avatar">
+                                    <i class="fas fa-user-graduate"></i>
+                                </div>
+                                <h5>Khanyisile Mndau</h5>
+                                <p class="text-muted">Systems Analyst / Frontend Dev</p>
+                            </div>
+                        </div>
+                        <div class="col-md-2 col-6 mb-4">
+                            <div class="member-card">
+                                <div class="member-avatar">
+                                    <i class="fas fa-user-graduate"></i>
+                                </div>
+                                <h5>Lwandile Nkosi</h5>
+                                <p class="text-muted">Systems Analyst</p>
+                            </div>
+                        </div>
+                        <div class="col-md-2 col-6 mb-4">
+                            <div class="member-card">
+                                <div class="member-avatar">
+                                    <i class="fas fa-user-graduate"></i>
+                                </div>
+                                <h5>Makhwele Malapela Madimetja Khumo</h5>
+                                <p class="text-muted">Systems Analyst</p>
+                            </div>
+                        </div>
+                        <div class="col-md-2 col-6 mb-4">
+                            <div class="member-card">
+                                <div class="member-avatar">
+                                    <i class="fas fa-cogs"></i>
+                                </div>
+                                <h5>Lesego Mohlala</h5>
+                                <p class="text-muted">Backend Dev / QA Engineer / Technical Writer</p>
+                            </div>
+                        </div>
+                        <div class="col-md-2 col-6 mb-4">
+                            <div class="member-card">
+                                <div class="member-avatar">
+                                    <i class="fas fa-code"></i>
+                                </div>
+                                <h5>Kgotho Molala</h5>
+                                <p class="text-muted">Backend Dev / Frontend Dev</p>
+                            </div>
+                        </div>
+                        <div class="col-md-2 col-6 mb-4">
+                            <div class="member-card">
+                                <div class="member-avatar">
+                                    <i class="fas fa-microchip"></i>
+                                </div>
+                                <h5>Khanyisile Mkhondo</h5>
+                                <p class="text-muted">IoT Engineer</p>
+                            </div>
+                        </div>
+                        <div class="col-md-2 col-6 mb-4">
+                            <div class="member-card">
+                                <div class="member-avatar">
+                                    <i class="fas fa-microchip"></i>
+                                </div>
+                                <h5>Kgololoseego Motseweni</h5>
+                                <p class="text-muted">IoT Engineer</p>
+                            </div>
+                        </div>
+                        <div class="col-md-2 col-6 mb-4">
+                            <div class="member-card">
+                                <div class="member-avatar">
+                                    <i class="fas fa-user-check"></i>
+                                </div>
+                                <h5>Luyanda Ngoloyi</h5>
+                                <p class="text-muted">QA Engineer</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 2: Banner Image -->
+    <div class="slide" id="slide2">
+        <div class="slide-counter">2</div>
+        <div class="container-fluid h-100 d-flex flex-column justify-content-center align-items-center text-center">
+            <div class="banner w-100">
+                <img src="image/Banner.jpeg" alt="Project Banner" class="img-fluid rounded" style="max-height: 70vh; object-fit: contain;">
+                <div class="mt-3">
+                    <p class="text-muted">Project Banner - AI-Powered Robotic Waste Sorting System</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 3: Problem Statement & Solution -->
+    <div class="slide" id="slide3">
+        <div class="slide-counter">3</div>
+        <div class="slide-header">
+            <h1><i class="fas fa-exclamation-triangle me-3"></i>Problem & Solution</h1>
+        </div>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="card border-danger h-100">
+                        <div class="card-header bg-danger text-white d-flex align-items-center">
+                            <i class="fas fa-times-circle me-2 fs-4"></i>
+                            <h4 class="mb-0">Problem Statement</h4>
+                        </div>
+                        <div class="card-body">
+                            <ul class="list-group list-group-flush">
+                                <li class="list-group-item d-flex align-items-center">
+                                    <i class="fas fa-clock text-danger me-3"></i>
+                                    Manual waste sorting: inefficient, costly, hazardous
+                                </li>
+                                <li class="list-group-item d-flex align-items-center">
+                                    <i class="fas fa-trash text-danger me-3"></i>
+                                    Growing environmental waste crisis
+                                </li>
+                                <li class="list-group-item d-flex align-items-center">
+                                    <i class="fas fa-tachometer-alt text-danger me-3"></i>
+                                    Current systems lack flexibility and accuracy
+                                </li>
+                                <li class="list-group-item d-flex align-items-center">
+                                    <i class="fas fa-lightbulb text-danger me-3"></i>
+                                    Need for automated, intelligent sorting solutions
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6">
+                    <div class="card border-success h-100">
+                        <div class="card-header bg-success text-white d-flex align-items-center">
+                            <i class="fas fa-check-circle me-2 fs-4"></i>
+                            <h4 class="mb-0">Our Solution</h4>
+                        </div>
+                        <div class="card-body">
+                            <ul class="list-group list-group-flush">
+                                <li class="list-group-item d-flex align-items-center">
+                                    <i class="fas fa-robot text-success me-3"></i>
+                                    AI-powered robotic waste detection & sorting
+                                </li>
+                                <li class="list-group-item d-flex align-items-center">
+                                    <i class="fas fa-eye text-success me-3"></i>
+                                    Real-time object recognition with YOLOv8
+                                </li>
+                                <li class="list-group-item d-flex align-items-center">
+                                    <i class="fas fa-hand-paper text-success me-3"></i>
+                                    Automated robotic arm for precise pickup
+                                </li>
+                                <li class="list-group-item d-flex align-items-center">
+                                    <i class="fas fa-desktop text-success me-3"></i>
+                                    Web interface for monitoring & control
+                                </li>
+                                <li class="list-group-item d-flex align-items-center">
+                                    <i class="fas fa-recycle text-success me-3"></i>
+                                    Smart classification into recycling categories
+                                    
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 4: Live System Demo -->
+    <div class="slide" id="slide4">
+        <div class="slide-counter">4</div>
+        <div class="slide-header">
+            <h1><i class="fas fa-desktop me-3"></i>Live System Demo</h1>
+        </div>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h3 class="d-flex align-items-center mb-4">
+                        <i class="fas fa-list-ol me-3 text-primary"></i>
+                        Demonstration Plan
+                    </h3>
+                    <div class="workflow-step">
+                        <div class="step-number">1</div>
+                        <div>Real-time object detection</div>
+                    </div>
+                    <div class="workflow-step">
+                        <div class="step-number">2</div>
+                        <div>Manual arm control interface</div>
+                    </div>
+                    <div class="workflow-step">
+                        <div class="step-number">3</div>
+                        <div>Automatic pickup sequence</div>
+                    </div>
+                    <div class="workflow-step">
+                        <div class="step-number">4</div>
+                        <div>Multi-material sorting</div>
+                    </div>
+                    <div class="workflow-step">
+                        <div class="step-number">5</div>
+                        <div>System performance monitoring</div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6">
+                    <h3 class="d-flex align-items-center mb-4">
+                        <i class="fas fa-video me-3 text-primary"></i>
+                        Live Demo Features
+                    </h3>
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <ul class="list-unstyled">
+                                <li class="mb-3 d-flex align-items-center">
+                                    <i class="fas fa-bounding-box text-info me-3"></i>
+                                    Camera feed with AI bounding boxes
+                                </li>
+                                <li class="mb-3 d-flex align-items-center">
+                                    <i class="fas fa-robot text-info me-3"></i>
+                                    Robotic arm movement control
+                                </li>
+                                <li class="mb-3 d-flex align-items-center">
+                                    <i class="fas fa-tags text-info me-3"></i>
+                                    Automatic waste classification
+                                </li>
+                                <li class="mb-3 d-flex align-items-center">
+                                    <i class="fas fa-chart-line text-info me-3"></i>
+                                    Real-time logging dashboard
+                                </li>
+                                <li class="mb-3 d-flex align-items-center">
+                                    <i class="fas fa-boxes text-info me-3"></i>
+                                    Multi-object sorting scenarios
+                                </li>
+                                <li class="mb-3 d-flex align-items-center">
+                                    <i class="fas fa-heartbeat text-info me-3"></i>
+                                    System health monitoring
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="demo-highlight mt-4">
+                        <div class="d-flex align-items-center">
+                            <i class="fas fa-exclamation-triangle text-warning me-3 fs-4"></i>
+                            <div>
+                                <strong>Live Demo:</strong> Watch the system in action below
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row mt-4">
+                <div class="col-12">
+                    <div class="mt-4 text-center">
+                        <h4 class="d-flex align-items-center justify-content-center mb-3">
+                            <i class="fas fa-film me-2 text-primary"></i>
+                            Live Demo Video
+                        </h4>
+                        <div class="video-container">
+                            <video width="100%" height="auto" controls class="rounded shadow" style="max-height: 60vh; min-height: 300px;" 
+                                    poster="file:///C:/Users/mmereko/Downloads/project%20presentation/Screenshot%202025-10-23%20212317.png" id="demoVideo">
+                                <source src="image/MicrosoftTeams-video (2).mp4" type="video/mp4">
+                                Your browser does not support the video tag.
+                            </video>
+                        </div>
+                        <p class="text-muted mt-2">Click the play button to watch the live demo</p>
+                        
+                        <!-- Error message for video issues -->
+                        <div id="videoError" class="alert alert-warning mt-2 d-none">
+                            <i class="fas fa-exclamation-triangle me-2"></i>
+                            Video file not loading. Please ensure files are in the correct directory.
+                            <div class="mt-2">
+                                <small>If using Chrome, try opening with Firefox or use a local server.</small>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="demo-highlight mt-4">
+                        <div class="d-flex align-items-center">
+                            <i class="fas fa-exclamation-triangle text-warning me-3 fs-4"></i>
+                            <div>
+                                <strong>Backup Plan:</strong> Pre-recorded videos available if live demo encounters issues
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 5: Technology Stack -->
+    <div class="slide" id="slide5">
+        <div class="slide-counter">5</div>
+        <div class="slide-header">
+            <h1><i class="fas fa-layer-group me-3"></i>Technology Stack</h1>
+        </div>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-3 mb-4">
+                    <div class="tech-card text-center">
+                        <div class="tech-icon">
+                            <i class="fab fa-html5" style="color: #e34f26;"></i>
+                        </div>
+                        <h5>Frontend Layer</h5>
+                        <ul class="list-unstyled">
+                            <li><i class="fab fa-html5 me-2" style="color: #e34f26;"></i>HTML5/CSS3/JavaScript</li>
+                            <li><i class="fab fa-bootstrap me-2" style="color: #7952b3;"></i>Bootstrap 5 UI</li>
+                            <li><i class="fas fa-broadcast-tower me-2" style="color: #4361ee;"></i>WebSockets</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="col-md-3 mb-4">
+                    <div class="tech-card text-center">
+                        <div class="tech-icon">
+                            <i class="fab fa-python" style="color: #3776ab;"></i>
+                        </div>
+                        <h5>Backend Layer</h5>
+                        <ul class="list-unstyled">
+                            <li><i class="fab fa-python me-2" style="color: #3776ab;"></i>FastAPI Python</li>
+                            <li><i class="fas fa-eye me-2" style="color: #5cceee;"></i>OpenCV Vision</li>
+                            <li><i class="fas fa-brain me-2" style="color: #ff6b6b;"></i>YOLOv8 AI</li>
+                            <li><i class="fas fa-code-branch me-2" style="color: #4361ee;"></i>Multi-threading</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="col-md-3 mb-4">
+                    <div class="tech-card text-center">
+                        <div class="tech-icon">
+                            <i class="fas fa-microchip" style="color: #3a0ca3;"></i>
+                        </div>
+                        <h5>Hardware Layer</h5>
+                        <ul class="list-unstyled">
+                            <li><i class="fas fa-raspberry-pi me-2" style="color: #c51a4a;"></i>Raspberry Pi Pico</li>
+                            <li><i class="fas fa-robot me-2" style="color: #4361ee;"></i>5-DOF Robotic Arm</li>
+                            <li><i class="fas fa-camera me-2" style="color: #4cc9f0;"></i>USB Webcam</li>
+                            <li><i class="fas fa-cogs me-2" style="color: #f72585;"></i>SG90 Servo Motors</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="col-md-3 mb-4">
+                    <div class="tech-card text-center">
+                        <div class="tech-icon">
+                            <i class="fas fa-brain" style="color: #f72585;"></i>
+                        </div>
+                        <h5>AI/ML Layer</h5>
+                        <ul class="list-unstyled">
+                            <li><i class="fas fa-network-wired me-2" style="color: #4cc9f0;"></i>YOLOv8-nano</li>
+                            <li><i class="fas fa-project-diagram me-2" style="color: #7209b7;"></i>Custom waste mapping</li>
+                            <li><i class="fas fa-bolt me-2" style="color: #ff9e00;"></i>Real-time inference</li>
+                            <li><i class="fas fa-chart-bar me-2" style="color: #4bb543;"></i>Confidence decisions</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 6: System Architecture -->
+    <div class="slide" id="slide6">
+        <div class="slide-counter">6</div>
+        <div class="slide-header">
+            <h1><i class="fas fa-sitemap me-3"></i>System Architecture</h1>
+        </div>
+        <div class="container">
+            <div class="row justify-content-center mb-4">
+                <div class="col-md-4">
+                    <div class="architecture-node">
+                        <i class="fas fa-desktop fa-2x text-primary mb-3"></i>
+                        <h5>Web Interface</h5>
+                        <p class="mb-0">Real-time video streaming & control</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="architecture-node">
+                        <i class="fab fa-python fa-2x text-primary mb-3"></i>
+                        <h5>FastAPI Server</h5>
+                        <p class="mb-0">REST API endpoints & business logic</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="architecture-node">
+                        <i class="fas fa-brain fa-2x text-primary mb-3"></i>
+                        <h5>YOLOv8 Model</h5>
+                        <p class="mb-0">Object detection and classification</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row justify-content-center">
+                <div class="col-md-12 text-center">
+                    <div class="arrow">
+                        <i class="fas fa-arrow-down"></i>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row justify-content-center">
+                <div class="col-md-4">
+                    <div class="architecture-node">
+                        <i class="fas fa-camera fa-2x text-primary mb-3"></i>
+                        <h5>USB Camera</h5>
+                        <p class="mb-0">Live video capture</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="architecture-node">
+                        <i class="fas fa-raspberry-pi fa-2x text-primary mb-3"></i>
+                        <h5>Raspberry Pi Pico</h5>
+                        <p class="mb-0">Servo motor control</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="architecture-node">
+                        <i class="fas fa-robot fa-2x text-primary mb-3"></i>
+                        <h5>Robotic Arm</h5>
+                        <p class="mb-0">Physical waste manipulation</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-5 text-center">
+                <div class="card bg-light">
+                    <div class="card-body">
+                        <h4>Data Flow:</h4>
+                        <p class="mb-0 fs-5">
+                            <i class="fas fa-camera text-primary"></i> Camera → 
+                            <i class="fas fa-brain text-primary"></i> AI Detection → 
+                            <i class="fas fa-map-marker-alt text-primary"></i> Coordinate Mapping → 
+                            <i class="fas fa-robot text-primary"></i> Arm Control → 
+                            <i class="fas fa-recycle text-primary"></i> Sorting
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 7: System Workflow -->
+    <div class="slide" id="slide7">
+        <div class="slide-counter">7</div>
+        <div class="slide-header">
+            <h1><i class="fas fa-project-diagram me-3"></i>System Workflow</h1>
+        </div>
+        <div class="container">
+            <div class="system-flow">
+                <div class="row justify-content-center">
+                    <div class="col-md-10">
+                        <div class="flow-step">
+                            <i class="fas fa-play-circle fa-2x text-primary mb-3"></i>
+                            <h4>Start System</h4>
+                        </div>
+                        <div class="text-center arrow">
+                            <i class="fas fa-arrow-down"></i>
+                        </div>
+                        
+                        <div class="flow-step">
+                            <i class="fas fa-video fa-2x text-primary mb-3"></i>
+                            <h4>Capture Video Feed</h4>
+                        </div>
+                        <div class="text-center arrow">
+                            <i class="fas fa-arrow-down"></i>
+                        </div>
+                        
+                        <div class="flow-step">
+                            <i class="fas fa-robot fa-2x text-primary mb-3"></i>
+                            <h4>Detect Objects (YOLOv8)</h4>
+                        </div>
+                        <div class="text-center arrow">
+                            <i class="fas fa-arrow-down"></i>
+                        </div>
+                        
+                        <div class="flow-step">
+                            <i class="fas fa-tags fa-2x text-primary mb-3"></i>
+                            <h4>Classify Waste Type</h4>
+                        </div>
+                        <div class="text-center arrow">
+                            <i class="fas fa-arrow-down"></i>
+                        </div>
+                        
+                        <div class="flow-step">
+                            <i class="fas fa-map-marker-alt fa-2x text-primary mb-3"></i>
+                            <h4>Calculate Coordinates</h4>
+                        </div>
+                        <div class="text-center arrow">
+                            <i class="fas fa-arrow-down"></i>
+                        </div>
+                        
+                        <div class="flow-step">
+                            <i class="fas fa-hand-paper fa-2x text-primary mb-3"></i>
+                            <h4>Move Arm & Pick Object</h4>
+                        </div>
+                        <div class="text-center arrow">
+                            <i class="fas fa-arrow-down"></i>
+                        </div>
+                        
+                        <div class="flow-step">
+                            <i class="fas fa-trash-alt fa-2x text-primary mb-3"></i>
+                            <h4>Sort to Correct Bin</h4>
+                        </div>
+                        <div class="text-center arrow">
+                            <i class="fas fa-arrow-down"></i>
+                        </div>
+                        
+                        <div class="flow-step">
+                            <i class="fas fa-sync-alt fa-2x text-primary mb-3"></i>
+                            <h4>Update Dashboard</h4>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 8: AI Detection Code -->
+    <div class="slide" id="slide8">
+        <div class="slide-counter">8</div>
+        <div class="slide-header">
+            <h1><i class="fas fa-code me-3"></i>AI Detection Code</h1>
+        </div>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-8 mx-auto">
+                    <div class="code-block">
+                        <pre><code>def detect_waste(frame):
+    results = model(frame)
+    objects = []
+    for box in results[0].boxes:
+        if box.cls in waste_classes:
+            objects.append({
+                'material': waste_classes[box.cls],
+                'confidence': float(box.conf),
+                'center': calculate_center(box.xyxy)
+            })
+    return objects</code></pre>
+                    </div>
+                    
+                    <div class="mt-4">
+                        <h4 class="d-flex align-items-center">
+                            <i class="fas fa-star me-2 text-warning"></i>
+                            Key Features:
+                        </h4>
+                        <ul class="list-unstyled">
+                            <li class="mb-2 d-flex align-items-center">
+                                <i class="fas fa-check-circle text-success me-2"></i>
+                                Real-time object detection with YOLOv8
+                            </li>
+                            <li class="mb-2 d-flex align-items-center">
+                                <i class="fas fa-check-circle text-success me-2"></i>
+                                Waste classification into categories
+                            </li>
+                            <li class="mb-2 d-flex align-items-center">
+                                <i class="fas fa-check-circle text-success me-2"></i>
+                                Confidence-based filtering
+                            </li>
+                            <li class="mb-2 d-flex align-items-center">
+                                <i class="fas fa-check-circle text-success me-2"></i>
+                                Coordinate calculation for arm targeting
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 9: Arm Control Code -->
+    <div class="slide" id="slide9">
+        <div class="slide-counter">9</div>
+        <div class="slide-header">
+            <h1><i class="fas fa-robot me-3"></i>Arm Control Code</h1>
+        </div>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-8 mx-auto">
+                    <div class="code-block">
+                        <pre><code>def auto_pickup(object_data):
+    steps = [
+        ("Approach", object_data.center),
+        ("Open Gripper", None),
+        ("Pickup", object_data.center), 
+        ("Close Gripper", None),
+        ("Move to Bin", get_bin_position()),
+        ("Release", None)
+    ]
+    execute_sequence(steps)</code></pre>
+                    </div>
+                    
+                    <div class="mt-4">
+                        <h4 class="d-flex align-items-center">
+                            <i class="fas fa-cogs me-2 text-primary"></i>
+                            Automated Sequence:
+                        </h4>
+                        <ul class="list-unstyled">
+                            <li class="mb-2 d-flex align-items-center">
+                                <i class="fas fa-arrow-right text-info me-2"></i>
+                                Approach object position
+                            </li>
+                            <li class="mb-2 d-flex align-items-center">
+                                <i class="fas fa-arrow-right text-info me-2"></i>
+                                Open gripper for pickup
+                            </li>
+                            <li class="mb-2 d-flex align-items-center">
+                                <i class="fas fa-arrow-right text-info me-2"></i>
+                                Close gripper to secure object
+                            </li>
+                            <li class="mb-2 d-flex align-items-center">
+                                <i class="fas fa-arrow-right text-info me-2"></i>
+                                Move to appropriate bin
+                            </li>
+                            <li class="mb-2 d-flex align-items-center">
+                                <i class="fas fa-arrow-right text-info me-2"></i>
+                                Release object
+                            </li>
+                            <li class="mb-2 d-flex align-items-center">
+                                <i class="fas fa-arrow-right text-info me-2"></i>
+                                Return to home position
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 10: Web Interface Code -->
+    <div class="slide" id="slide10">
+        <div class="slide-counter">10</div>
+        <div class="slide-header">
+            <h1><i class="fas fa-laptop-code me-3"></i>Web Interface Code</h1>
+        </div>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-8 mx-auto">
+                    <div class="code-block">
+                        <pre><code>@app.get("/video_feed")
+def video_feed():
+    return StreamingResponse(
+        generate_frames(),
+        media_type="multipart/x-mixed-replace"
+    )
+
+@app.websocket("/ws")
+async def websocket_endpoint(ws: WebSocket):
+    await ws.accept()
+    while True:
+        data = get_system_status()
+        await ws.send_json(data)</code></pre>
+                    </div>
+                    
+                    <div class="mt-4">
+                        <h4 class="d-flex align-items-center">
+                            <i class="fas fa-desktop me-2 text-primary"></i>
+                            Web Features:
+                        </h4>
+                        <ul class="list-unstyled">
+                            <li class="mb-2 d-flex align-items-center">
+                                <i class="fas fa-check text-success me-2"></i>
+                                Real-time video streaming
+                            </li>
+                            <li class="mb-2 d-flex align-items-center">
+                                <i class="fas fa-check text-success me-2"></i>
+                                WebSocket for live updates
+                            </li>
+                            <li class="mb-2 d-flex align-items-center">
+                                <i class="fas fa-check text-success me-2"></i>
+                                Interactive control panel
+                            </li>
+                            <li class="mb-2 d-flex align-items-center">
+                                <i class="fas fa-check text-success me-2"></i>
+                                System status monitoring
+                            </li>
+                            <li class="mb-2 d-flex align-items-center">
+                                <i class="fas fa-check text-success me-2"></i>
+                                Detection logs and analytics
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 11: Lessons & Improvements -->
+    <div class="slide" id="slide11">
+        <div class="slide-counter">11</div>
+        <div class="slide-header">
+            <h1><i class="fas fa-graduation-cap me-3"></i>Lessons & Future Improvements</h1>
+        </div>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="card border-info h-100">
+                        <div class="card-header bg-info text-white d-flex align-items-center">
+                            <i class="fas fa-lightbulb me-2 fs-4"></i>
+                            <h4 class="mb-0">Lessons Learned</h4>
+                        </div>
+                        <div class="card-body">
+                            <ul class="list-unstyled">
+                                <li class="mb-3 d-flex align-items-center">
+                                    <i class="fas fa-camera text-info me-3"></i>
+                                    Camera-robot calibration is critical
+                                </li>
+                                <li class="mb-3 d-flex align-items-center">
+                                    <i class="fas fa-tachometer-alt text-info me-3"></i>
+                                    Real-time AI requires optimized models
+                                </li>
+                                <li class="mb-3 d-flex align-items-center">
+                                    <i class="fas fa-puzzle-piece text-info me-3"></i>
+                                    Hardware-software integration challenges
+                                </li>
+                                <li class="mb-3 d-flex align-items-center">
+                                    <i class="fas fa-shield-alt text-info me-3"></i>
+                                    Robust error handling essential
+                                </li>
+                                <li class="mb-3 d-flex align-items-center">
+                                    <i class="fas fa-code-branch text-info me-3"></i>
+                                    Multi-threading synchronization complexity
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6">
+                    <div class="card border-warning h-100">
+                        <div class="card-header bg-warning text-white d-flex align-items-center">
+                            <i class="fas fa-rocket me-2 fs-4"></i>
+                            <h4 class="mb-0">Future Improvements</h4>
+                        </div>
+                        <div class="card-body">
+                            <ul class="list-unstyled">
+                                <li class="mb-3 d-flex align-items-center">
+                                    <i class="fas fa-brain text-warning me-3"></i>
+                                    Custom waste-trained AI model
+                                </li>
+                                <li class="mb-3 d-flex align-items-center">
+                                    <i class="fas fa-hand-rock text-warning me-3"></i>
+                                    Enhanced gripper design
+                                </li>
+                                <li class="mb-3 d-flex align-items-center">
+                                    <i class="fas fa-vr-cardboard text-warning me-3"></i>
+                                    Multi-camera depth perception
+                                </li>
+                                <li class="mb-3 d-flex align-items-center">
+                                    <i class="fas fa-mobile-alt text-warning me-3"></i>
+                                    Mobile app integration
+                                </li>
+                                <li class="mb-3 d-flex align-items-center">
+                                    <i class="fas fa-cloud text-warning me-3"></i>
+                                    Cloud-based analytics
+                                </li>
+                                <li class="mb-3 d-flex align-items-center">
+                                    <i class="fas fa-sun text-warning me-3"></i>
+                                    Solar-powered operation
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 12: Project Impact -->
+    <div class="slide" id="slide12">
+        <div class="slide-counter">12</div>
+        <div class="slide-header">
+            <h1><i class="fas fa-chart-line me-3"></i>Project Impact & Benefits</h1>
+        </div>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="impact-item">
+                        <div class="impact-icon">
+                            <i class="fas fa-globe-americas"></i>
+                        </div>
+                        <h4>Environmental Impact</h4>
+                        <p>Better recycling efficiency and waste reduction</p>
+                    </div>
+                    
+                    <div class="impact-item">
+                        <div class="impact-icon">
+                            <i class="fas fa-dollar-sign"></i>
+                        </div>
+                        <h4>Economic Benefits</h4>
+                        <p>Reduced labor costs and operational efficiency</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-6">
+                    <div class="impact-item">
+                        <div class="impact-icon">
+                            <i class="fas fa-graduation-cap"></i>
+                        </div>
+                        <h4>Educational Value</h4>
+                        <p>STEM learning platform for AI/robotics</p>
+                    </div>
+                    
+                    <div class="impact-item">
+                        <div class="impact-icon">
+                            <i class="fas fa-bolt"></i>
+                        </div>
+                        <h4>Technological Innovation</h4>
+                        <p>Accessible automation solution demonstration</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-5">
+                <h4 class="text-center mb-4">Technologies Mastered:</h4>
+                <div class="row text-center">
+                    <div class="col-md-3 mb-3">
+                        <div class="card h-100">
+                            <div class="card-body">
+                                <i class="fab fa-python fa-2x text-primary mb-3"></i>
+                                <h6>YOLOv8</h6>
+                                <small class="text-muted">Object Detection</small>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <div class="card h-100">
+                            <div class="card-body">
+                                <i class="fas fa-robot fa-2x text-primary mb-3"></i>
+                                <h6>Robotic Control</h6>
+                                <small class="text-muted">Arm Kinematics</small>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <div class="card h-100">
+                            <div class="card-body">
+                                <i class="fas fa-bolt fa-2x text-primary mb-3"></i>
+                                <h6>FastAPI</h6>
+                                <small class="text-muted">Web Framework</small>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <div class="card h-100">
+                            <div class="card-body">
+                                <i class="fas fa-microchip fa-2x text-primary mb-3"></i>
+                                <h6>Hardware Integration</h6>
+                                <small class="text-muted">System Design</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 13: Acknowledgments & Q&A -->
+    <div class="slide" id="slide13">
+        <div class="slide-counter">13</div>
+        <div class="slide-header">
+            <h1><i class="fas fa-handshake me-3"></i>Acknowledgments & Q&A</h1>
+        </div>
+        <div class="container h-100 d-flex flex-column justify-content-center">
+            <div class="row mb-5">
+                <div class="col-md-8 mx-auto">
+                    <div class="card">
+                        <div class="card-header bg-primary text-white d-flex align-items-center">
+                            <i class="fas fa-heart me-2"></i>
+                            <h4 class="mb-0">Special Thanks</h4>
+                        </div>
+                        <div class="card-body">
+                            <ul class="list-unstyled">
+                                <li class="mb-3 d-flex align-items-center">
+                                    <i class="fas fa-user-graduate text-primary me-3"></i>
+                                    <div>
+                                        <strong>Academic Support:</strong> Mr. Simba Zangeni & Mr. Reason Sithole
+                                    </div>
+                                </li>
+                               
+                                <li class="mb-3 d-flex align-items-center">
+                                    <i class="fas fa-toolbox text-primary me-3"></i>
+                                    <div>
+                                        <strong>Equipment Support:</strong> University Facilities (Hanger)
+                                    </div>
+                                </li>
+                                <li class="mb-3 d-flex align-items-center">
+                                    <i class="fas fa-users text-primary me-3"></i>
+                                    <div>
+                                        <strong>Team Appreciation:</strong> Collaborative spirit and dedication
+                                    </div>
+                                </li>
+                                <li class=\"mb-3 d-flex align-items-center\">
+                                    <i class=\"fas fa-robot text-primary me-3\"></i>
+                                    <div>
+                                        <strong>Robotics Support:</strong> <a href=\"https://www.robotics.org.za/\" target=\"_blank\">Micro Robotics</a>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center">
+                <div class="alert alert-success">
+                    <h3 class="d-flex align-items-center justify-content-center">
+                        <i class="fas fa-microphone me-3"></i>
+                        Q&A Session
+                    </h3>
+                    <p class="mb-0 fs-5">Questions Welcome!</p>
+                </div>
+                
+                <div class="mt-4">
+                    
+                    <p class="fs-5">
+                        <i class="fab fa-github text-dark me-2"></i><strong>GitHub:</strong> <a href="https://github.com/orgs/Belgium-Campus-AI-Waste-Sorter/dashboard" target="_blank">AI Waste Sorter Project</a> | 
+                    
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <div class="navigation">
+        <div class="btn-group" role="group">
+            <button class="btn btn-secondary nav-btn" onclick="prevSlide()">
+                <i class="fas fa-arrow-left"></i>
+            </button>
+            <button class="btn btn-primary nav-btn ms-2" onclick="nextSlide()">
+                <i class="fas fa-arrow-right"></i>
+            </button>
+        </div>
+        <div class="mt-2 text-center text-white">
+            <span id="slideCounter">Slide 1 of 13</span>
+        </div>
+    </div>
+
+    <script>
+        let currentSlide = 1;
+        const totalSlides = 13;
+
+        function showSlide(n) {
+            // Hide all slides
+            document.querySelectorAll('.slide').forEach(slide => {
+                slide.classList.remove('active');
+            });
+            
+            // Show current slide
+            document.getElementById(`slide${n}`).classList.add('active');
+            
+            // Update progress bar
+            const progress = ((n - 1) / (totalSlides - 1)) * 100;
+            document.getElementById('progress').style.width = `${progress}%`;
+            
+            // Update counter
+            document.getElementById('slideCounter').textContent = `Slide ${n} of ${totalSlides}`;
+            
+            currentSlide = n;
+        }
+
+        function nextSlide() {
+            if (currentSlide < totalSlides) {
+                showSlide(currentSlide + 1);
+            }
+        }
+
+        function prevSlide() {
+            if (currentSlide > 1) {
+                showSlide(currentSlide - 1);
+            }
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'ArrowRight' || event.key === ' ') {
+                nextSlide();
+            } else if (event.key === 'ArrowLeft') {
+                prevSlide();
+            }
+        });
+
+        // Touch swipe navigation
+        let touchStartX = 0;
+        let touchEndX = 0;
+
+        document.addEventListener('touchstart', function(event) {
+            touchStartX = event.changedTouches[0].screenX;
+        });
+
+        document.addEventListener('touchend', function(event) {
+            touchEndX = event.changedTouches[0].screenX;
+            handleSwipe();
+        });
+
+        function handleSwipe() {
+            const swipeThreshold = 50;
+            if (touchEndX < touchStartX - swipeThreshold) {
+                nextSlide();
+            } else if (touchEndX > touchStartX + swipeThreshold) {
+                prevSlide();
+            }
+        }
+
+        // Video error handling
+        document.addEventListener('DOMContentLoaded', function() {
+            const video = document.getElementById('demoVideo');
+            const videoError = document.getElementById('videoError');
+            
+            if (video && videoError) {
+                video.addEventListener('error', function() {
+                    videoError.classList.remove('d-none');
+                    console.error('Video loading error:', video.error);
+                });
+                
+                video.addEventListener('canplay', function() {
+                    videoError.classList.add('d-none');
+                });
+                
+                // Check if video can play after a short delay
+                setTimeout(function() {
+                    if (video.readyState < 2) { // HAVE_CURRENT_DATA or less
+                        videoError.classList.remove('d-none');
+                    }
+                }, 3000);
+            }
+        });
+
+        // Initialize first slide
+        showSlide(1);
+    </script>
+</body>
+</html>

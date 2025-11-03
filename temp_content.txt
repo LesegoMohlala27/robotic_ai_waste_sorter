@@ -1,0 +1,8 @@
+<div class="mt-4">
+                    <h5>Contact Information:</h5>
+                    <p class="fs-5">
+                        <i class="fab fa-github text-dark me-2"></i><strong>GitHub:</strong> <a href="https://github.com/orgs/Belgium-Campus-AI-Waste-Sorter/dashboard" target="_blank">AI Waste Sorter Project</a> | 
+                        <i class="fas fa-envelope text-primary me-2"></i><strong>Email:</strong> [Team Contact] | 
+                        <i class="fas fa-desktop text-info me-2"></i><strong>Demo:</strong> [Live System]
+                    </p>
+                </div>
